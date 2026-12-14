@@ -67,6 +67,13 @@ jobs:
       TIQORA_ENV: test
       TIQORA_STRICT_DB_LEAKS: "1"
       TIQORA_REQUIRE_SAML_TESTS: "1"
+      # The GitHub runner image has tzdata installed and TZ unset; with that
+      # combination gpg-agent (gnupg 2.4.8, Ubuntu 26.04) rejects the PGP test
+      # fixture's cv25519 subkey ("Bad secret key"), and
+      # test_sample_thunderbird_pgp_mime fails. Reproduced in an ubuntu:26.04
+      # container: fails with TZ unset / Etc/UTC / Europe/Berlin, passes with
+      # TZ=UTC. Drop this once the gnupg bug is fixed.
+      TZ: UTC
       TIQORA_TEST_SHARD: ${{ matrix.shard }}/10
     steps:
       - name: Harden runner
