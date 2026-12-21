@@ -32,12 +32,12 @@ jobs:
         # blockiert nichts, meldet aber ungewoehnliche Ziele. Auf "block"
         # umstellen erst, wenn die Allowlist aus den Audit-Berichten steht --
         # sonst brechen Builds an harmlosen Zielen.
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a  # v2.22.4
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: "22"
           cache: pnpm
@@ -88,7 +88,7 @@ jobs:
 
           ls -la _site _site/demo _site/assets/screenshots | head -80
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
           path: _site
 
@@ -105,7 +105,7 @@ jobs:
         # blockiert nichts, meldet aber ungewoehnliche Ziele. Auf "block"
         # umstellen erst, wenn die Allowlist aus den Audit-Berichten steht --
         # sonst brechen Builds an harmlosen Zielen.
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a  # v2.22.4
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
       - id: deployment
